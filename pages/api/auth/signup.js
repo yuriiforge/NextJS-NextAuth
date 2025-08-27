@@ -22,6 +22,15 @@ async function handler(req, res) {
 
   const db = client.db();
 
+  const existingUser = await db.collection('users').findOne({
+    email,
+  });
+
+  if (existingUser) {
+    res.status(422).json({ message: 'User already exists!' });
+    return client.close();
+  }
+
   const hashedPassword = await hashPassword(password);
 
   await db.collection('users').insertOne({
@@ -30,6 +39,7 @@ async function handler(req, res) {
   });
 
   res.status(201).json({ message: 'Created user successfully!' });
+  return client.close();
 }
 
 export default handler;
