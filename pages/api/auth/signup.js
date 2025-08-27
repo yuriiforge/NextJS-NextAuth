@@ -27,8 +27,7 @@ async function handler(req, res) {
   });
 
   if (existingUser) {
-    res.status(422).json({ message: 'User already exists!' });
-    return client.close();
+    return res.status(422).json({ message: 'User already exists!' });
   }
 
   const hashedPassword = await hashPassword(password);
@@ -38,8 +37,7 @@ async function handler(req, res) {
     password: hashedPassword,
   });
 
-  res.status(201).json({ message: 'Created user successfully!' });
-  return client.close();
+  return res.status(201).json({ message: 'Created user successfully!' });
 }
 
 export default handler;
