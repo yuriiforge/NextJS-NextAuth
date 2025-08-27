@@ -1,7 +1,6 @@
 import { getSession } from 'next-auth/react';
 
 import UserProfile from '../components/profile/user-profile';
-import { redirect } from 'next/dist/server/api-utils';
 
 function ProfilePage() {
   return <UserProfile />;

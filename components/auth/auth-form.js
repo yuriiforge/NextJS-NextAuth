@@ -2,9 +2,11 @@ import { useState, useRef } from 'react';
 import classes from './auth-form.module.css';
 import { createUser } from '../../lib/createUser';
 import { signIn } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 
 function AuthForm() {
   const [isLogin, setIsLogin] = useState(true);
+  const router = useRouter();
 
   const emailInputRef = useRef(null);
   const passwordInputRef = useRef(null);
@@ -26,7 +28,9 @@ function AuthForm() {
         password: enteredPassword,
       });
 
-      console.log(result);
+      if (!result.error) {
+        router.replace('/profile');
+      }
     } else {
       try {
         const result = await createUser(enteredEmail, enteredPassword);
